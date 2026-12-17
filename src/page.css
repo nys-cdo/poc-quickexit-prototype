@@ -1,0 +1,89 @@
+/*
+ * Test page layout. Places the stepper the way renew.ny.gov-web does:
+ * beside the form on desktop, as a full-width band above it on smaller
+ * screens, and never inside the form.
+ */
+
+/* One content width for the whole page. The NYSDS grid guide documents this
+   variable as the site-wide content width: it sets every grid container and
+   the header and footer, and nys-quickexit reads it too. 80rem matches the
+   width the headers render at. */
+:root {
+  --nys-max-width--content: 80rem;
+}
+
+/* Block-level host, so the grid column utilities apply. */
+.qe-stepper {
+  display: block;
+}
+
+/* Below the NYSDS desktop breakpoint the stepper collapses to its compact
+   band, which runs edge to edge. Its column sits centered in the window, so
+   the band takes the full window width around that center, whatever gutter
+   the grid container uses. Main clips the overhang so it opens no
+   horizontal scroll. */
+@media (max-width: 63.99em) {
+  .qe-stepper-page {
+    overflow-x: clip;
+  }
+
+  .nys-grid-row > .qe-stepper-column {
+    padding-inline: 0;
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+  }
+}
+
+/* From the NYSDS desktop breakpoint the stepper is a column beside the form,
+   and its grey runs out to the window edge on the stepper's side and down to
+   the footer. A layer behind the stepper paints that grey; it uses logical
+   sides so it follows the page direction. Main clips the layer, and the layer
+   sits under the stepper, so it never clips a focus ring or takes a click. */
+@media (min-width: 64em) {
+  .qe-stepper {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .qe-stepper::before {
+    content: "";
+    position: absolute;
+    inset-block: 0 -100vmax;
+    inset-inline: -100vmax 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--nys-color-surface-raised);
+  }
+
+  .qe-stepper-page {
+    overflow: clip;
+  }
+
+  /* Edges line up with the headers: the stepper's content starts at the
+     nav's left edge, and the form ends at the header's right edge. The
+     stepper insets its content by --nys-space-400, so its column moves out by
+     that much (its grey already runs to the window edge). The form column
+     takes the space between the two. */
+  .qe-stepper-column {
+    margin-inline-start: calc(-1 * var(--nys-space-400));
+  }
+
+  .qe-content-column {
+    flex: 1 1 0%;
+    width: auto;
+    max-width: none;
+    padding-inline-start: var(--nys-space-600);
+  }
+
+  /* The stepper's box runs the height of the form beside it. */
+  .qe-stepper-column {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .qe-stepper-column .qe-stepper {
+    flex: 1 0 auto;
+  }
+}

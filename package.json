@@ -1,0 +1,22 @@
+{
+  "name": "poc-quickexit-prototype",
+  "version": "0.1.0",
+  "description": "Prototype of a Quick exit web component for the New York State Design System",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc"
+  },
+  "type": "module",
+  "dependencies": {
+    "@nysds/components": "^1.24.2",
+    "@nysds/styles": "^1.24.2",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  },
+  "private": "true"
+}
