@@ -315,7 +315,7 @@ export class NysQuickexit extends LitElement {
       <div class="column">
         <nys-icon
           library=${QUICKEXIT_ICON_LIBRARY}
-          name="exit"
+          name="shield"
           size="32"
         ></nys-icon>
         <p class="column-title">Leave this site fast</p>

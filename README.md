@@ -147,7 +147,7 @@ Logged from this build with `@nysds/components` 1.24.2:
 
 | Gap | What the MCP says | What happens | Issue |
 | --- | --- | --- | --- |
-| No exit icon | The icons guide lists 82 names, with no exit or logout icon. | `src/quickexit-icons.ts` registers a one-icon library with Material Symbols "logout". | None found. The Quick Exit spike, ITS-HCD/nysds#820, notes that the icon still needs design. |
+| No exit or shield icon | The icons guide lists 82 names, with no exit, logout, or shield icon. | `src/quickexit-icons.ts` registers a small library: the Material Symbols "logout" glyph, and the shield-with-arrow glyph from the NYSDS Quick Exit Figma designs. | None found. The Quick Exit spike, ITS-HCD/nysds#820, notes that the icon still needs design. |
 | No small text-button size | `nys-button` exposes only color properties, and `size` sets height, not type size. | The text variant renders larger than "Here's how you know" in `nys-unavheader`. The "What is this?" toggle is a native `<button>` styled with NYSDS link tokens at `--nys-font-size-ui-sm`. | None found |
 | `ariaControls` can't cross shadow roots | `nys-button` says to pair `ariaExpanded` with `ariaControls`. | The ID can't resolve from inside `nys-button`'s shadow root. The native toggle avoids this, because it shares a shadow root with the panel. | ITS-HCD/nysds#1958 (open) |
 | Content max width default | `--nys-max-width--content` overrides the header and footer width. Its default isn't documented, and no token exists. | The bar uses that variable with an `80rem` fallback, which matches the Figma frame and the rendered header. | None found |
@@ -161,7 +161,7 @@ Logged from this build with `@nysds/components` 1.24.2:
 
 - `src/nys-quickexit.ts`: the component
 - `src/nys-quickexit.styles.ts`: styles, all from NYSDS tokens
-- `src/quickexit-icons.ts`: exit icon library (temporary)
+- `src/quickexit-icons.ts`: exit and shield icon library (temporary)
 - `src/main.ts`: loads NYSDS styles, NYSDS components, and Quick exit
 - `src/page.css`: test page layout, with the stepper pattern from
   renew.ny.gov-web

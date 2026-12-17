@@ -21,19 +21,6 @@
 
     <main id="main-content" class="qe-stepper-page">
       <div class="nys-grid-container nys-padding-b-700">
-        <!-- nys-grid-container caps only its rows (ITS-HCD/nysds#2136), so the
-             alert sits in a row to line up with the rest of the page. -->
-        <div class="nys-grid-row">
-          <!-- The alert host is inline, so the margin goes on its column. -->
-          <div class="nys-grid-col-12 nys-margin-y-400">
-            <nys-alert
-              type="info"
-              heading="This is a prototype, not a real website"
-              text="This page demos a Quick exit component for the NYS Design System. It isn't a real Office of Victim Services application, so don't enter personal information."
-            ></nys-alert>
-          </div>
-        </div>
-
         <div class="nys-grid-row">
           <div class="qe-stepper-column nys-grid-col-12 nys-desktop:nys-grid-col-3">
             <nys-stepper class="qe-stepper" label="Getting Started">
@@ -51,6 +38,13 @@
           </div>
 
           <div class="qe-content-column nys-grid-col-12 nys-desktop:nys-grid-col-9">
+            <div class="nys-margin-t-400">
+              <nys-alert
+                type="info"
+                heading="This is a prototype, not a real website"
+                text="This page demos a Quick exit component for the NYS Design System. It isn't a real Office of Victim Services application, so don't enter personal information."
+              ></nys-alert>
+            </div>
             <h1 class="nys-font-h2 nys-margin-t-400 nys-margin-b-300">Choose a claim type</h1>
 
             <form id="claim-form" class="nys-display-flex nys-flex-column nys-flex-gap-400">
