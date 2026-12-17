@@ -323,9 +323,8 @@ export class NysQuickexit extends LitElement {
       <div class="column">
         <p class="column-title">Your history isn't erased</p>
         <p>
-          Someone who checks this device could still see that you were here.
-          Use a private window or a device others can't check. Clear your
-          history when you're done.
+          Someone with access to this device may see your activity. Use a
+          private window or a safer device, and clear your history.
           <a href="https://www.techsafety.org/">Learn about technology safety</a>
         </p>
       </div>

@@ -221,8 +221,8 @@ export default css`
   .column-title {
     margin: 0 0 var(--nys-space-100);
     font-family: var(--nys-font-family-ui);
-    font-size: var(--nys-font-size-ui-md);
-    line-height: var(--nys-font-lineheight-ui-md);
+    font-size: var(--nys-font-size-ui-sm);
+    line-height: var(--nys-font-lineheight-ui-sm);
     font-weight: var(--nys-font-weight-bold);
   }
 
@@ -230,8 +230,8 @@ export default css`
   .panel-content ::slotted(*) {
     margin: 0;
     font-family: var(--nys-font-family-body);
-    font-size: var(--nys-font-size-body-md);
-    line-height: var(--nys-font-lineheight-body-md);
+    font-size: var(--nys-font-size-body-sm);
+    line-height: var(--nys-font-lineheight-body-sm);
   }
 
   .column a {

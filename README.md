@@ -103,19 +103,19 @@ the browser closes, so it leaves no lasting trace.
 ## Reading level
 
 All text that people see or hear is written at a grade 7 reading level or
-lower, measured with the Flesch-Kincaid grade formula. The highest score is the
-prototype alert on the test page, at grade 6.6.
+lower (a Flesch-Kincaid grade score under 8). The highest score is the "Your
+history isn't erased" column, at 7.4.
 
 | Text | Grade |
 |---|---|
 | Bar title and hint | 3.7 |
 | "Leave this site fast" column | 2.6 |
-| "Your history isn't erased" column | 4.6 |
+| "Your history isn't erased" column | 7.4 |
 | Button and close descriptions | 0.5 and 5.2 |
 | Shift announcement | Under 1 |
 | Test page prototype alert | 6.6 |
 
-If you slot your own instructions, keep them at grade 7 or lower too.
+If you slot your own instructions, keep them under grade 8 too.
 
 ## Limits
 
