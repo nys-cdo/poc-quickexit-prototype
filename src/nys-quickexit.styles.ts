@@ -218,12 +218,8 @@ export default css`
     flex: none;
   }
 
-  .column nys-icon {
-    color: var(--nys-color-ink);
-  }
-
   .column-title {
-    margin: var(--nys-space-150) 0 var(--nys-space-100);
+    margin: 0 0 var(--nys-space-100);
     font-family: var(--nys-font-family-ui);
     font-size: var(--nys-font-size-ui-md);
     line-height: var(--nys-font-lineheight-ui-md);

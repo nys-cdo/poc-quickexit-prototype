@@ -313,11 +313,6 @@ export class NysQuickexit extends LitElement {
   private _renderInstructions(redirectHost: string, newTabHost: string) {
     return html`
       <div class="column">
-        <nys-icon
-          library=${QUICKEXIT_ICON_LIBRARY}
-          name="shield"
-          size="32"
-        ></nys-icon>
         <p class="column-title">Leave this site fast</p>
         <p>
           Select <strong>${this.label}</strong> or press
@@ -326,7 +321,6 @@ export class NysQuickexit extends LitElement {
         </p>
       </div>
       <div class="column">
-        <nys-icon name="visibility_off" size="32"></nys-icon>
         <p class="column-title">Your history isn't erased</p>
         <p>
           Someone who checks this device could still see that you were here.
