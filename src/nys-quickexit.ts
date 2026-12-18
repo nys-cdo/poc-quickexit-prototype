@@ -54,9 +54,11 @@ function hostname(value: string): string {
  * Quick exit for sites that people may need to leave fast, such as domestic
  * violence, reproductive health, and legal aid services.
  *
- * Selecting the button, or pressing Shift 3 times, covers the page, opens
- * `newTabUrl` in a new tab, and replaces the current page with `redirectUrl`
- * so the browser's Back button doesn't return to it.
+ * Selecting the button covers the page, opens `newTabUrl` in a new tab, and
+ * replaces the current page with `redirectUrl`, so the browser's Back button
+ * doesn't return to it. Pressing Shift 3 times replaces the current page with
+ * `newTabUrl` instead, because browsers block new tabs opened from a key
+ * press like Shift.
  *
  * The component doesn't log, track, or dispatch events about its use.
  *
@@ -154,8 +156,16 @@ export class NysQuickexit extends LitElement {
 
   // ---- Exit ----
 
-  /** Leaves the site. Runs synchronously so it starts at once. */
+  /**
+   * Leaves the site. A new tab opens only while the page has a fresh user
+   * gesture, such as a click; otherwise this tab goes to the neutral page.
+   */
   exit() {
+    this._leave(navigator.userActivation?.isActive ?? false);
+  }
+
+  /** Runs synchronously, so the exit starts at once. */
+  private _leave(canOpenTab: boolean) {
     if (exiting) return;
     exiting = true;
 
@@ -163,15 +173,21 @@ export class NysQuickexit extends LitElement {
     const newTabUrl = this.newTabUrl
       ? safeUrl(this.newTabUrl, DEFAULT_NEW_TAB_URL)
       : "";
+    // Browsers block a new tab that isn't opened from a click or tap, and
+    // Chrome and Firefox don't count a Shift press as one. A blocked tab
+    // leaves a visible popup notice, so without a click, this tab goes to
+    // the neutral page itself.
+    const openTab = newTabUrl !== "" && canOpenTab;
+    const destination = newTabUrl && !openTab ? newTabUrl : redirectUrl;
 
     // 1. Hide the page right away, while the next page loads.
-    this._coverPage(hostname(redirectUrl));
+    this._coverPage(hostname(destination));
 
     // 2. Don't tell the next sites which page the person came from.
     this._dropReferrer();
 
     // 3. Open the neutral tab. "noopener" keeps it from reaching this page.
-    if (newTabUrl) {
+    if (openTab) {
       window.open(newTabUrl, "_blank", "noopener,noreferrer");
     }
 
@@ -181,7 +197,7 @@ export class NysQuickexit extends LitElement {
     window.onbeforeunload = null;
 
     // 5. Replace this page's history entry, so Back doesn't return here.
-    window.location.replace(redirectUrl);
+    window.location.replace(destination);
   }
 
   private _coverPage(title: string) {
@@ -216,7 +232,7 @@ export class NysQuickexit extends LitElement {
   private _onExitClick(event: Event) {
     // Keep the interaction from reaching page-level listeners, like analytics.
     event.stopPropagation();
-    this.exit();
+    this._leave(true);
   }
 
   // ---- Shift shortcut ----
@@ -246,7 +262,7 @@ export class NysQuickexit extends LitElement {
     if (this._shiftCount >= SHIFT_PRESSES) {
       this._resetShift();
       this._announcement = "Leaving this site.";
-      this.exit();
+      this._leave(false);
       return;
     }
 
@@ -316,8 +332,9 @@ export class NysQuickexit extends LitElement {
         <p class="column-title">Leave this site fast</p>
         <p>
           Select <strong>${this.label}</strong> or press
-          <strong>Shift</strong> 3 times. ${redirectHost} replaces this
-          page${newTabHost ? html`, and ${newTabHost} opens in a new tab` : ""}.
+          <strong>Shift</strong> 3 times. You'll go to
+          ${newTabHost || redirectHost} right away, and Back won't bring you
+          here.
         </p>
       </div>
       <div class="column">

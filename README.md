@@ -32,7 +32,7 @@ Place it after `nys-globalheader` and before `<main>`:
 | Attribute     | Default               | Description |
 | ------------- | --------------------- | ----------- |
 | `redirectUrl` | `https://ny.gov`      | Page that replaces the current one. |
-| `newTabUrl`   | `https://weather.com` | Neutral page that opens in a new tab. Set it to an empty string to skip the tab. Avoid obvious choices, such as a search engine. |
+| `newTabUrl`   | `https://weather.com` | Neutral page. A click opens it in a new tab, and Shift 3 times opens it in place of the current page. Set it to an empty string to skip it. Avoid obvious choices, such as a search engine. |
 | `label`       | `Quick exit`          | Visible button label. |
 | `expanded`    | Open on a first visit | Whether the "What is this?" panel is open. |
 
@@ -63,10 +63,19 @@ then does the following:
 1. Covers the page and changes the tab title to the destination's host name.
 1. Adds `<meta name="referrer" content="no-referrer">`, so neither destination
    learns which page the person came from.
-1. Opens `newTabUrl` in a new tab with `noopener,noreferrer`.
+1. After a click or tap, opens `newTabUrl` in a new tab with
+   `noopener,noreferrer`.
 1. Clears `window.onbeforeunload`, so a "Leave site?" prompt can't stop the
    exit.
-1. Calls `location.replace(redirectUrl)`, so the Back button skips this page.
+1. Calls `location.replace()`, so the Back button skips this page. After a
+   click, the page goes to `redirectUrl`. After Shift 3 times, it goes to
+   `newTabUrl` instead.
+
+The Shift shortcut doesn't open a tab because browsers only allow new tabs
+from a click, tap, or similar gesture. Chrome and Firefox don't count a Shift
+press as one, so the tab would be blocked and the browser would show a popup
+notice, which leaves a visible trace. The `exit()` method opens a tab only
+when `navigator.userActivation.isActive` is true.
 
 The button keeps the native `<button>` role from `nys-button`. A screen reader
 hears "Quick exit" plus the description "Leaves this site right away. You can
@@ -109,7 +118,7 @@ history isn't erased" column, at 7.4.
 | Text | Grade |
 |---|---|
 | Bar title and hint | 3.7 |
-| "Leave this site fast" column | 2.6 |
+| "Leave this site fast" column | 1.0 |
 | "Your history isn't erased" column | 7.4 |
 | Button and close descriptions | 0.5 and 5.2 |
 | Shift announcement | Under 1 |
@@ -127,10 +136,10 @@ If you slot your own instructions, keep them under grade 8 too.
   `window.onbeforeunload`, but it can't remove listeners added with
   `addEventListener("beforeunload", …)`. Don't use those on pages with
   Quick exit.
-- **Popup blockers and the Shift shortcut.** A browser might block the new tab
-  when the exit starts from the keyboard. The redirect still happens. Automated
-  tests can't confirm this because automation turns off popup blocking, so
-  check it by hand (see the manual checks section).
+- **No new tab from the Shift shortcut.** Browsers block new tabs that a key
+  press like Shift opens, so the shortcut sends the current tab to the neutral
+  page instead. Selecting the button with Enter or Space still opens a tab,
+  because the browser treats that as a click.
 
 ## Test results
 
@@ -140,9 +149,10 @@ These checks ran in headless Chrome against the test page at 1512 × 982 and
 - The panel opens on a first visit. Close sets the cookie, returns focus to
   "What is this?", and the panel stays closed after a reload.
 - The button pins when the bar scrolls away and unpins when it returns.
-- A click and Shift 3 times each open weather.com in a new tab and replace the
-  page with ny.gov. Back returns to the previous site page, not the page the
-  person left. The request to ny.gov carries no `Referer` header.
+- A click opens weather.com in a new tab and replaces the page with ny.gov.
+  Shift 3 times opens no tab and replaces the page with weather.com. In both
+  cases, Back returns to the previous site page, not the page the person left,
+  and the request carries no `Referer` header.
 - Typing capital letters and holding Shift don't trigger an exit.
 - axe-core (WCAG 2.0, 2.1, and 2.2 A and AA, plus best practices) reports no
   violations in `nys-quickexit`.
@@ -152,8 +162,9 @@ These checks ran in headless Chrome against the test page at 1512 × 982 and
 
 ## Manual checks still needed
 
-- In Chrome, Firefox, and Safari without automation, press Shift 3 times and
-  confirm that weather.com opens in a new tab.
+- In Chrome, Firefox, and Safari without automation, select the button and
+  confirm that weather.com opens in a new tab with no popup notice. Press
+  Shift 3 times and confirm that the page becomes weather.com.
 - Test with VoiceOver, NVDA, and JAWS, including the Shift count announcement.
 - Test Windows High Contrast mode. Headless Chrome ignored the forced-colors
   emulation.
